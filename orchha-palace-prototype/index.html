@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orchha Palace — The Royal Seat of Bundelkhand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sandstone-gold: #D8A25E;
+      --sandstone-deep: #B87D3B;
+      --bundela-terracotta: #8B2E1D;
+      --geru-rust: #A43B25;
+      --persian-turquoise: #1F7A85;
+      --turquoise-light: #38A3B0;
+      --betwa-indigo: #0F1722;
+      --betwa-night: #090E17;
+      --card-bg: #16202E;
+      --ivory-parchment: #FDF9F2;
+      --parchment-muted: #E2D7C3;
+      --gold-foil: linear-gradient(135deg, #F5D38A 0%, #D8A25E 50%, #9B6C28 100%);
+      --terracotta-gradient: linear-gradient(135deg, #A43B25 0%, #6E1F12 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--betwa-night);
+      color: var(--ivory-parchment);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 46, 29, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(31, 122, 133, 0.12) 0%, transparent 45%);
+    }
+
+    /* Traditional Bundeli Jaali Pattern Overlay */
+    .jaali-texture {
+      background-image: radial-gradient(var(--sandstone-gold) 0.75px, transparent 0.75px), radial-gradient(var(--sandstone-gold) 0.75px, var(--betwa-night) 0.75px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      opacity: 0.04;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Typography */
+    h1, h2, h3, .font-royal {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.05em;
+    }
+    .font-decorative {
+      font-family: 'Cinzel Decorative', serif;
+    }
+    .font-sub {
+      font-family: 'Marcellus', serif;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 14, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(216, 162, 94, 0.25);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 84px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .royal-crest-icon {
+      width: 48px;
+      height: 48px;
+      fill: url(#goldGradient);
+      filter: drop-shadow(0 0 10px rgba(216, 162, 94, 0.4));
+    }
+    .brand-text h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      background: var(--gold-foil);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-text p {
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sandstone-gold);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--parchment-muted);
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    nav a:hover, nav a.active {
+      color: var(--sandstone-gold);
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--sandstone-gold);
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-sandstone {
+      background: var(--gold-foil);
+      color: #171106;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 20px rgba(216, 162, 94, 0.3);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .btn-sandstone:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(216, 162, 94, 0.5);
+    }
+    .btn-outline {
+      border: 1px solid rgba(216, 162, 94, 0.5);
+      background: rgba(22, 32, 46, 0.6);
+      color: var(--sandstone-gold);
+      padding: 11px 22px;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--sandstone-gold);
+      background: rgba(216, 162, 94, 0.15);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 60px 0 100px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(180deg, rgba(9, 14, 23, 0.6) 0%, rgba(9, 14, 23, 0.95) 90%),
+                  radial-gradient(circle at 75% 40%, rgba(31, 122, 133, 0.25) 0%, transparent 60%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-radius: 40px;
+      background: rgba(139, 46, 29, 0.2);
+      border: 1px solid rgba(216, 162, 94, 0.4);
+      margin-bottom: 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sandstone-gold);
+    }
+    .hero-title {
+      font-size: 3.6rem;
+      line-height: 1.15;
+      font-weight: 900;
+      margin-bottom: 24px;
+      color: var(--ivory-parchment);
+    }
+    .hero-title span {
+      background: var(--gold-foil);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--parchment-muted);
+      margin-bottom: 36px;
+      font-family: 'Marcellus', serif;
+      line-height: 1.7;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      border-top: 1px solid rgba(216, 162, 94, 0.2);
+      padding-top: 24px;
+    }
+    .stat-item h3 {
+      font-size: 1.8rem;
+      color: var(--sandstone-gold);
+    }
+    .stat-item p {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #9AA6B8;
+    }
+
+    /* Hero Visual Card (Jharokha Silhouette) */
+    .hero-visual {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 480px;
+      height: 580px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .jharokha-frame {
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--sandstone-gold);
+      position: relative;
+      border-radius: 240px 240px 12px 12px;
+      background: linear-gradient(180deg, #182535 0%, #0F1722 100%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(216, 162, 94, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 30px;
+    }
+    .jharokha-inner-arch {
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(216, 162, 94, 0.4);
+      border-radius: 230px 230px 8px 8px;
+      pointer-events: none;
+    }
+    .jharokha-tag {
+      background: rgba(9, 14, 23, 0.85);
+      border: 1px solid var(--sandstone-gold);
+      padding: 16px;
+      border-radius: 6px;
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+    .jharokha-tag h4 {
+      font-size: 1.1rem;
+      color: var(--sandstone-gold);
+      margin-bottom: 4px;
+    }
+    .jharokha-tag p {
+      font-size: 0.82rem;
+      color: var(--parchment-muted);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 90px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 60px;
+    }
+    .section-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sandstone-gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      color: var(--ivory-parchment);
+      margin-bottom: 16px;
+    }
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .ornament-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sandstone-gold));
+    }
+    .ornament-line.right {
+      background: linear-gradient(90deg, var(--sandstone-gold), transparent);
+    }
+    .ornament-flower {
+      width: 14px;
+      height: 14px;
+      background: var(--sandstone-gold);
+      transform: rotate(45deg);
+    }
+
+    /* Cards Grid */
+    .palace-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .palace-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(216, 162, 94, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .palace-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--sandstone-gold);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(216, 162, 94, 0.2);
+    }
+    .palace-card-header {
+      height: 220px;
+      background: #111A26;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid rgba(216, 162, 94, 0.3);
+      overflow: hidden;
+    }
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--bundela-terracotta);
+      color: #fff;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .card-badge.turquoise {
+      background: var(--persian-turquoise);
+    }
+    .card-badge.gold {
+      background: var(--sandstone-deep);
+    }
+    .palace-card-body {
+      padding: 28px 24px;
+    }
+    .palace-card-body h3 {
+      font-size: 1.4rem;
+      color: var(--sandstone-gold);
+      margin-bottom: 8px;
+    }
+    .palace-subtitle {
+      font-size: 0.8rem;
+      color: #7D8FA6;
+      margin-bottom: 16px;
+      font-family: 'Marcellus', serif;
+    }
+    .palace-card-body p {
+      font-size: 0.92rem;
+      color: var(--parchment-muted);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+    .feature-list {
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+      margin-bottom: 20px;
+    }
+    .feature-list li {
+      font-size: 0.84rem;
+      color: #B5C2D4;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .feature-bullet {
+      color: var(--sandstone-gold);
+      font-size: 0.9rem;
+    }
+
+    /* Living Deity Section (Ram Raja Mandir) */
+    .reigning-king {
+      background: linear-gradient(135deg, rgba(139, 46, 29, 0.15) 0%, rgba(15, 23, 34, 0.85) 100%);
+      border: 1px solid rgba(164, 59, 37, 0.4);
+      border-radius: 8px;
+      padding: 60px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    .rk-content h3 {
+      font-size: 2.2rem;
+      color: #F1D38A;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+    .rk-content p {
+      font-size: 1.05rem;
+      color: var(--parchment-muted);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .rk-quote {
+      border-left: 3px solid var(--bundela-terracotta);
+      padding-left: 20px;
+      font-style: italic;
+      color: #E2C29B;
+      margin-bottom: 28px;
+      font-family: 'Marcellus', serif;
+    }
+    .guard-box {
+      background: rgba(9, 14, 23, 0.8);
+      border: 1px solid rgba(216, 162, 94, 0.3);
+      padding: 30px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .guard-box .badge {
+      background: var(--geru-rust);
+      color: #fff;
+      padding: 6px 14px;
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .guard-box h4 {
+      font-size: 1.3rem;
+      color: var(--sandstone-gold);
+      margin-bottom: 12px;
+    }
+    .guard-box p {
+      font-size: 0.88rem;
+      color: #9DB0C6;
+      margin-bottom: 20px;
+    }
+    .darshan-timings {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-around;
+      border: 1px dashed rgba(216, 162, 94, 0.2);
+    }
+
+    /* Bundelkhand Culture & Heritage Section */
+    .culture-pills {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      padding: 10px 24px;
+      background: rgba(22, 32, 46, 0.8);
+      border: 1px solid rgba(216, 162, 94, 0.3);
+      color: var(--parchment-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--bundela-terracotta);
+      border-color: var(--sandstone-gold);
+      color: #fff;
+    }
+
+    .culture-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .culture-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 24px;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+    .culture-card:hover {
+      border-color: var(--sandstone-gold);
+    }
+    .culture-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 16px;
+      fill: var(--sandstone-gold);
+    }
+    .culture-card h4 {
+      color: var(--sandstone-gold);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .culture-card p {
+      font-size: 0.86rem;
+      color: #9AA7B8;
+      line-height: 1.6;
+    }
+
+    /* Visitor Pass & Ticket Booking Widget */
+    .booking-wrapper {
+      background: var(--card-bg);
+      border: 2px solid rgba(216, 162, 94, 0.35);
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+    }
+    .booking-field label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--sandstone-gold);
+      margin-bottom: 8px;
+    }
+    .booking-field select, .booking-field input {
+      width: 100%;
+      background: #0D141E;
+      border: 1px solid rgba(216, 162, 94, 0.3);
+      color: var(--ivory-parchment);
+      padding: 14px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .booking-field select:focus, .booking-field input:focus {
+      outline: none;
+      border-color: var(--sandstone-gold);
+    }
+
+    /* Footer */
+    footer {
+      background: #070B12;
+      border-top: 1px solid rgba(216, 162, 94, 0.25);
+      padding: 80px 0 30px;
+      color: #8C9BAE;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+    .footer-col h4 {
+      color: var(--sandstone-gold);
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      color: #9BA9BD;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover {
+      color: var(--sandstone-gold);
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    /* Sound and Visual Toggle Widget */
+    .floating-audio-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: rgba(15, 23, 34, 0.95);
+      border: 1px solid var(--sandstone-gold);
+      border-radius: 50px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+    }
+    .audio-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+    .audio-bar {
+      width: 3px;
+      height: 100%;
+      background: var(--sandstone-gold);
+      border-radius: 3px;
+      animation: soundWave 1.2s infinite ease-in-out;
+    }
+    .audio-bar:nth-child(2) { animation-delay: 0.2s; height: 60%; }
+    .audio-bar:nth-child(3) { animation-delay: 0.4s; height: 80%; }
+    .audio-bar:nth-child(4) { animation-delay: 0.1s; height: 40%; }
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.3); }
+      50% { transform: scaleY(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .palace-grid, .culture-box { grid-template-columns: repeat(2, 1fr); }
+      .reigning-king { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .palace-grid, .culture-box, .footer-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.5rem; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Jaali Pattern Background -->
+  <div class="jaali-texture"></div>
+
+  <!-- SVG Gradients Definition -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F5D38A"/>
+        <stop offset="50%" stop-color="#D8A25E"/>
+        <stop offset="100%" stop-color="#9B6C28"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Sticky Global Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <!-- Bundelkhand Royal Elephant & Lotus Icon -->
+        <svg class="royal-crest-icon" viewBox="0 0 100 100">
+          <path d="M50 5 C30 5, 10 25, 10 50 C10 75, 30 95, 50 95 C70 95, 90 75, 90 50 C90 25, 70 5, 50 5 Z" fill="none" stroke="url(#goldGradient)" stroke-width="2"/>
+          <path d="M50 15 L53 35 L65 30 L57 42 L72 45 L58 52 L68 62 L54 60 L50 78 L46 60 L32 62 L42 52 L28 45 L43 42 L35 30 L47 35 Z" fill="url(#goldGradient)"/>
+          <circle cx="50" cy="50" r="6" fill="#090E17"/>
+        </svg>
+        <div class="brand-text">
+          <h2>ORCHHA</h2>
+          <p>Royal Fort & Palaces • Bundelkhand</p>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#history" class="active">Heritage</a></li>
+          <li><a href="#palaces">Palaces</a></li>
+          <li><a href="#ram-raja">Ram Raja Darbar</a></li>
+          <li><a href="#culture">Bundeli Art</a></li>
+          <li><a href="#plan">Plan Visit</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="scrollToSection('explore-virtual')">360° Walk</button>
+        <button class="btn-sandstone" onclick="scrollToSection('plan')">Book Passes</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>👑 Medieval Capital of Bundelas • Estd. 1501 AD</span>
+        </div>
+        <h1 class="hero-title">
+          Where Gods Rule As Kings &
+          <span>Stone Sings Bundeli Ballads</span>
+        </h1>
+        <p class="hero-desc">
+          Step into Orchha, the sacred island citadel along the Betwa River. Marvel at the soaring domes of Jahangir Mahal, the jewel-like murals of Raja Mahal, and the royal police guard saluting King Rama.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-sandstone" onclick="scrollToSection('palaces')">Explore The Citadel</button>
+          <button class="btn-outline" onclick="playAartiAmbiance()">Listen To Betwa Ambiance 🎵</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>524+</h3>
+            <p>Years of Bundela Valor</p>
+          </div>
+          <div class="stat-item">
+            <h3>14</h3>
+            <p>Betwa River Chhatris</p>
+          </div>
+          <div class="stat-item">
+            <h3>Daily</h3>
+            <p>Royal Guard of Honor</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Ornate Bundeli Jharokha Motif -->
+      <div class="hero-visual">
+        <div class="jharokha-frame">
+          <div class="jharokha-inner-arch"></div>
+          <!-- SVG Decorative Jharokha Pillars -->
+          <svg viewBox="0 0 400 480" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.25;">
+            <path d="M 50 480 L 50 160 Q 50 80 200 40 Q 350 80 350 160 L 350 480" fill="none" stroke="#D8A25E" stroke-width="3"/>
+            <path d="M 90 480 L 90 180 Q 90 120 200 80 Q 310 120 310 180 L 310 480" fill="none" stroke="#D8A25E" stroke-width="1.5"/>
+            <!-- Hanging Elephant bells -->
+            <circle cx="200" cy="110" r="14" fill="#D8A25E"/>
+            <polygon points="190,124 210,124 200,145" fill="#D8A25E"/>
+          </svg>
+
+          <div class="jharokha-tag">
+            <span style="font-size: 0.7rem; color: #1F7A85; text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700;">Architectural Marvel</span>
+            <h4>Jahangir Mahal Facade</h4>
+            <p>Built by Raja Bir Singh Deo in 1605 AD with 8 majestic domes, Persian lapis tiles & multi-tiered jharokhas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citadel Architectural Jewels -->
+  <section id="palaces" style="background: rgba(15, 23, 34, 0.4);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Fort Complex Masterpieces</span>
+        <h2 class="section-title">The Three Grand Palaces</h2>
+        <div class="ornament-divider">
+          <div class="ornament-line"></div>
+          <div class="ornament-flower"></div>
+          <div class="ornament-line right"></div>
+        </div>
+        <p style="color: #9AA8BA;">Witness the union of rugged Rajput fortresses and delicate Mughal symmetry, forged in warm Vindhyan sandstone.</p>
+      </div>
+
+      <div class="palace-grid">
+        <!-- Jahangir Mahal -->
+        <div class="palace-card">
+          <div class="palace-card-header" style="background: radial-gradient(circle at center, #22374E, #111A26);">
+            <span class="card-badge turquoise">Indo-Islamic Synthesis</span>
+            <!-- Ornamental Graphic -->
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none">
+              <rect x="25" y="45" width="50" height="40" stroke="#D8A25E" stroke-width="2"/>
+              <circle cx="50" cy="40" r="18" stroke="#1F7A85" stroke-width="2"/>
+              <path d="M50 18 L50 26" stroke="#D8A25E" stroke-width="3"/>
+              <path d="M30 45 Q50 30 70 45" stroke="#D8A25E" stroke-width="2"/>
+              <circle cx="50" cy="65" r="8" stroke="#D8A25E" stroke-dasharray="2 2"/>
+            </svg>
+          </div>
+          <div class="palace-card-body">
+            <h3>Jahangir Mahal</h3>
+            <p class="palace-subtitle">Built by Bir Singh Deo (1605–1626 AD)</p>
+            <p>Commissioned to welcome Mughal Emperor Jahangir on his solitary visit. Features a grand courtyard, 236 royal chambers, and stone elephants guarding Hindola Dwar.</p>
+            <ul class="feature-list">
+              <li><span class="feature-bullet">✦</span> 8 Grand Crown Domes with Persian Glazed Tiles</li>
+              <li><span class="feature-bullet">✦</span> Intricate Stone Jali & Multi-foil Balconies</li>
+              <li><span class="feature-bullet">✦</span> Panoramic Betwa River & Forest Views</li>
+            </ul>
+            <button class="btn-outline" style="width: 100%; text-align: center;" onclick="alert('Viewing 3D Architectural Breakdown of Jahangir Mahal')">View Floor Plan & Jalis</button>
+          </div>
+        </div>
+
+        <!-- Raja Mahal -->
+        <div class="palace-card">
+          <div class="palace-card-header" style="background: radial-gradient(circle at center, #3A1F1B, #160D0C);">
+            <span class="card-badge">Frescoes & Divine Murals</span>
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none">
+              <path d="M20 75 L50 25 L80 75 Z" stroke="#D8A25E" stroke-width="2"/>
+              <path d="M35 75 L50 45 L65 75" stroke="#A43B25" stroke-width="2"/>
+              <circle cx="50" cy="62" r="6" fill="#D8A25E"/>
+            </svg>
+          </div>
+          <div class="palace-card-body">
+            <h3>Raja Mahal</h3>
+            <p class="palace-subtitle">Built by Madhukar Shah & Rudra Pratap</p>
+            <p>Austere fortified stone exterior enclosing an astonishing wonderland of Bundeli miniature murals depicting the Dashavatara, Ramayana, and Krishna Raslila.</p>
+            <ul class="feature-list">
+              <li><span class="feature-bullet">✦</span> 16th-century Natural Vegetable Dye Murals</li>
+              <li><span class="feature-bullet">✦</span> Diwan-i-Aam & Diwan-i-Khas Royal Chambers</li>
+              <li><span class="feature-bullet">✦</span> Secret royal passage to Rani Ganesh's temple</li>
+            </ul>
+            <button class="btn-outline" style="width: 100%; text-align: center;" onclick="alert('Viewing Raja Mahal Mural Gallery')">Explore Fresco Archives</button>
+          </div>
+        </div>
+
+        <!-- Sheesh Mahal -->
+        <div class="palace-card">
+          <div class="palace-card-header" style="background: radial-gradient(circle at center, #2E2718, #14110A);">
+            <span class="card-badge gold">Living Heritage Hotel</span>
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none">
+              <polygon points="50,15 85,50 50,85 15,50" stroke="#D8A25E" stroke-width="2"/>
+              <circle cx="50" cy="50" r="14" stroke="#F5D38A" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="palace-card-body">
+            <h3>Sheesh Mahal</h3>
+            <p class="palace-subtitle">The Palace of Mirrors & Royal Stay</p>
+            <p>Originally erected in the 18th century as a private sanctuary for Maharaja Udait Singh. Today, it operates as a heritage hotel offering authentic royal Bundelkhand hospitality.</p>
+            <ul class="feature-list">
+              <li><span class="feature-bullet">✦</span> Suites overlooking Jahangir Mahal Courtyard</li>
+              <li><span class="feature-bullet">✦</span> Traditional Bundeli Dinners & Thali</li>
+              <li><span class="feature-bullet">✦</span> Starlight Night Balconies</li>
+            </ul>
+            <button class="btn-outline" style="width: 100%; text-align: center;" onclick="alert('Booking Suite at Sheesh Mahal')">Reserve Royal Suite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unique Legend: Ram Raja Mandir (Where God is King) -->
+  <section id="ram-raja" class="container">
+    <div class="reigning-king">
+      <div class="rk-content">
+        <span class="section-subtitle" style="color: #F5D38A;">The Soul of Bundelkhand</span>
+        <h3>Lord Rama: The Supreme Monarch of Orchha</h3>
+        <p>
+          Orchha holds a spiritual distinction unparalleled in the world. Here, Lord Rama is reverently addressed not merely as an avatar or deity, but as the <strong>living King (Raja)</strong> of the land.
+        </p>
+        <div class="rk-quote">
+          “In Orchha, no human can hold the title of King under the sun. At sunrise and sunset, the state police contingent marches with bugles and rifles to deliver an armed 21-gun guard of honor to Ram Lalla.”
+        </div>
+        <p>
+          Legend holds that Queen Ganesh Kunwari carried the deity from Ayodhya on condition that Lord Rama would remain seated where first placed. Arriving at her palace, the deity refused to move into the Chaturbhuj Temple—thus turning the Queen's personal palace into the revered Ram Raja Temple!
+        </p>
+        <button class="btn-sandstone" onclick="alert('Ram Raja Darshan timings: Morning 8:00 AM – 12:30 PM | Evening 7:00 PM – 9:30 PM')">Darshan Protocols & Etiquette</button>
+      </div>
+
+      <div class="guard-box">
+        <span class="badge">Live Royal Protocol</span>
+        <h4>Armed Police Salute</h4>
+        <p>Witness the daily ceremonial guard of honor presented by Madhya Pradesh Police with bugle fanfare and rifles.</p>
+        <div class="darshan-timings">
+          <div>
+            <strong>Morning Shringar</strong>
+            <div style="color: var(--sandstone-gold); margin-top: 4px;">08:00 AM</div>
+          </div>
+          <div>
+            <strong>Rajbhog Aarti</strong>
+            <div style="color: var(--sandstone-gold); margin-top: 4px;">12:30 PM</div>
+          </div>
+          <div>
+            <strong>Sandhya Guard</strong>
+            <div style="color: var(--sandstone-gold); margin-top: 4px;">08:00 PM</div>
+          </div>
+        </div>
+        <div style="margin-top: 20px; font-size: 0.78rem; color: #7F93AA;">
+          📍 Location: Core Town Square, Orchha Island
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bundelkhand Culture & Heritage Traditions -->
+  <section id="culture" style="background: rgba(10, 16, 26, 0.7);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Folk Traditions & Living Lore</span>
+        <h2 class="section-title">The Bundelkhand Cultural Tapestry</h2>
+        <div class="ornament-divider">
+          <div class="ornament-line"></div>
+          <div class="ornament-flower"></div>
+          <div class="ornament-line right"></div>
+        </div>
+        <p style="color: #9AA8BA;">Beyond the stones lie centuries of heroic ballads, rustic music, festive dances, and culinary secrets.</p>
+      </div>
+
+      <div class="culture-box">
+        <div class="culture-card">
+          <svg class="culture-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+          <h4>Alha-Udal Ballads</h4>
+          <p>Epic medieval heroic ballads recited with thunderous dholak rhythms, recounting the 52 battles of the valorous warriors Alha and Udal.</p>
+        </div>
+
+        <div class="culture-card">
+          <svg class="culture-icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          <h4>Rai & Badhai Dance</h4>
+          <p>Vibrant folk dances performed during harvests and celebrations, featuring colorful ghagras, brass cymbals, and infectious Bundeli cadence.</p>
+        </div>
+
+        <div class="culture-card">
+          <svg class="culture-icon" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+          <h4>Bundeli Wall Murals</h4>
+          <p>Intricate indigenous fresco work made with ground lapis, ochre mud, soot, and gold foil depicting cosmic epics and forest life.</p>
+        </div>
+
+        <div class="culture-card">
+          <svg class="culture-icon" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <h4>Betwa Chhatris & Sunsets</h4>
+          <p>14 stately cenotaphs mirrored in the sacred Betwa waters, creating India's most poetic golden-hour silhouette.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visitor Pass & Trip Planner Engine -->
+  <section id="plan" class="container">
+    <div class="section-header">
+      <span class="section-subtitle">Official Entry & Experiences</span>
+      <h2 class="section-title">Plan Your Royal Pilgrimage</h2>
+      <div class="ornament-divider">
+        <div class="ornament-line"></div>
+        <div class="ornament-flower"></div>
+        <div class="ornament-line right"></div>
+      </div>
+    </div>
+
+    <div class="booking-wrapper">
+      <div class="booking-grid">
+        <div class="booking-field">
+          <label>Experience Package</label>
+          <select id="tour-type">
+            <option>Fort Complex + Sound & Light (English)</option>
+            <option>Fort Complex + Sound & Light (Hindi)</option>
+            <option>Heritage Walking Tour + Ram Raja Darshan</option>
+            <option>Full Royal Day Experience (Including Betwa Boat)</option>
+          </select>
+        </div>
+
+        <div class="booking-field">
+          <label>Visit Date</label>
+          <input type="date" value="2026-11-15">
+        </div>
+
+        <div class="booking-field">
+          <label>Travelers</label>
+          <select id="guests">
+            <option>1 Adult</option>
+            <option selected>2 Adults (Royal Duo)</option>
+            <option>Family (2 Adults + 2 Kids)</option>
+            <option>Group (5+ Adults)</option>
+          </select>
+        </div>
+
+        <div class="booking-field">
+          <label>Audio Guide Language</label>
+          <select id="lang">
+            <option>Bundeli & Hindi</option>
+            <option>English</option>
+            <option>French</option>
+            <option>German</option>
+          </select>
+        </div>
+
+        <div>
+          <button class="btn-sandstone" style="height: 50px; white-space: nowrap; width: 100%; justify-content: center;" onclick="calculatePass()">
+            Reserve Royal Pass ➔
+          </button>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; color: #8F9EAF;">
+        <div>
+          🛡️ Includes verified ASI Pass for Jahangir Mahal, Raja Mahal & Rai Praveen Mahal.
+        </div>
+        <div style="color: var(--sandstone-gold);">
+          Opening Hours: 08:00 AM – 06:00 PM Daily
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambient Audio Floating Bar -->
+  <div class="floating-audio-widget" onclick="toggleAmbiance()">
+    <div class="audio-wave">
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+      <div class="audio-bar"></div>
+    </div>
+    <span id="audio-label" style="font-size: 0.8rem; letter-spacing: 0.1em; color: var(--sandstone-gold); text-transform: uppercase;">
+      Betwa Soundscape: Playing
+    </span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-text" style="margin-bottom: 16px;">
+            <h2 style="font-size: 1.6rem; letter-spacing: 0.15em; color: var(--sandstone-gold);">ORCHHA CITADEL</h2>
+            <p style="font-size: 0.72rem; letter-spacing: 0.25em; color: #8C9BAE;">Department of Tourism, Madhya Pradesh & ASI</p>
+          </div>
+          <p style="font-size: 0.88rem; line-height: 1.7; color: #8C9BAE;">
+            Preserving five centuries of Bundela art, architecture, and living spiritual heritage on the shores of the sacred Betwa river. Nominated on the UNESCO World Heritage Tentative List.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Monuments</h4>
+          <ul class="footer-links">
+            <li><a href="#palaces">Jahangir Mahal</a></li>
+            <li><a href="#palaces">Raja Mahal & Murals</a></li>
+            <li><a href="#ram-raja">Ram Raja Temple</a></li>
+            <li><a href="#palaces">Chaturbhuj Temple</a></li>
+            <li><a href="#palaces">Chhatris on the Betwa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visitor Guide</h4>
+          <ul class="footer-links">
+            <li><a href="#plan">Entry Ticket Rates</a></li>
+            <li><a href="#ram-raja">Aarti & Guard Timings</a></li>
+            <li><a href="#plan">Sound & Light Show</a></li>
+            <li><a href="#plan">How to Reach Orchha</a></li>
+            <li><a href="#plan">Sheesh Mahal Stay</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bundelkhand Tourism Office</h4>
+          <p style="font-size: 0.88rem; margin-bottom: 12px;">📍 Fort Complex, Orchha, Dist. Niwari / Tikamgarh, MP 472246</p>
+          <p style="font-size: 0.88rem; margin-bottom: 12px;">📞 +91 (7680) 252647</p>
+          <p style="font-size: 0.88rem; margin-bottom: 20px;">✉️ heritage@orchhapalace.mp.gov.in</p>
+          <span style="display: inline-block; padding: 4px 10px; background: rgba(31, 122, 133, 0.25); border: 1px solid var(--persian-turquoise); color: #4FC0CD; font-size: 0.74rem; letter-spacing: 0.1em; border-radius: 2px;">
+            UNESCO Tentative Heritage Site
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Orchha Heritage Board. All Royal Rights Reserved.</div>
+        <div style="display: flex; gap: 24px;">
+          <a href="#" style="color: inherit; text-decoration: none;">Heritage Conservation Charter</a>
+          <a href="#" style="color: inherit; text-decoration: none;">Privacy Policy</a>
+          <a href="#" style="color: inherit; text-decoration: none;">Photography Guidelines</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let isAudioPlaying = true;
+    function toggleAmbiance() {
+      isAudioPlaying = !isAudioPlaying;
+      const label = document.getElementById('audio-label');
+      const wave = document.querySelector('.audio-wave');
+      if (isAudioPlaying) {
+        label.innerText = 'Betwa Soundscape: Playing';
+        wave.style.opacity = '1';
+      } else {
+        label.innerText = 'Betwa Soundscape: Muted';
+        wave.style.opacity = '0.3';
+      }
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculatePass() {
+      const pkg = document.getElementById('tour-type').value;
+      const guests = document.getElementById('guests').value;
+      alert(`✨ Royal Pass Generated!\n\nPackage: ${pkg}\nParty: ${guests}\nAccess: Jahangir Mahal + Raja Mahal + Light & Sound Show + Digital Audio Guide.\n\nProceeding to official gateway checkout...`);
+    }
+
+    function playAartiAmbiance() {
+      alert("🔔 Playing Orchha Ambiance: Temple bells along Betwa Ghats, temple conch shell call, and gentle water murmurs.");
+    }
+  </script>
+</body>
+</html>

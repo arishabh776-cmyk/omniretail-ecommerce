@@ -1,0 +1,16 @@
+node_modules/
+server/data/
+.env
+*.log
+.DS_Store
+docs/
+PROJECT_REPORT.*
+OmniRetail_Presentation.pptx
+generate_pdf.cjs
+generate_ppt.cjs
+analyze_pdf.cjs
+capture_snapshots.cjs
+inspect_docx.cjs
+orchha-palace-prototype/
+shikha-gaurav-wedding/
+wedding-invitation/

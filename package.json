@@ -1,0 +1,36 @@
+{
+  "name": "omni-retail-ecommerce",
+  "version": "1.0.0",
+  "description": "Full-fledged e-commerce website for retailing and buying with categorization and backend tracking",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "server": "node server/index.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client"
+  },
+  "keywords": [
+    "ecommerce",
+    "retail",
+    "tracking",
+    "inventory",
+    "logistics"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.8",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "uuid": "^14.0.3"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "pptxgenjs": "^4.0.1",
+    "puppeteer-core": "^25.15.0"
+  }
+}
